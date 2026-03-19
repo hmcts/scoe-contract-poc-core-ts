@@ -1,7 +1,7 @@
 import { plainToInstance, type ClassConstructor } from "class-transformer";
 import { validateSync } from "class-validator";
 
-export function validateObjectToJson<T extends object>
+export function toJsonFromContract<T extends object>
         (input: object, cls: ClassConstructor<T>): string {
   // convert plain JS object -> class instance
   const instance = plainToInstance(cls, input);
@@ -15,8 +15,8 @@ export function validateObjectToJson<T extends object>
   return JSON.stringify(instance);
 }
 
-export function validateObjectToContract<T extends object>
-        (input: object, cls: ClassConstructor<T>): T {
+export function contractFromValidatedObject<T extends object>
+        (input: any, cls: ClassConstructor<T>): T {
   // convert plain JS object -> class instance
   const instance = plainToInstance(cls, input);
 
@@ -29,7 +29,14 @@ export function validateObjectToContract<T extends object>
   return instance;
 }
 
-export function validateToJson<T extends object>(input: object): string {
+export function contractFromValidatedJson<T extends object>
+        (jsonString: string, cls: ClassConstructor<T>): T {
+    const object = JSON.parse(jsonString);
+
+    return contractFromValidatedObject(object, cls);
+}
+
+export function validateContractToJson<T extends object>(input: object): string {
     const errors = validateSync(input, {whitelist:true, forbidNonWhitelisted: true})
     
     if (errors.length > 0) {

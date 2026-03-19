@@ -3,7 +3,7 @@ import { IsNotEmpty, IsOptional, IsString } from "class-validator";
 export class Claimant {
   @IsString()
   @IsNotEmpty()
-  id!: string;
+  id?: string;
 
   @IsString()
   @IsNotEmpty()

@@ -10,7 +10,8 @@
     //"module": "commonjs",
     "module": "NodeNext",
     "target": "ES2020",
-    "types": [],
+    "types": ["node"],
+    "lib": ["DOM"],
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
