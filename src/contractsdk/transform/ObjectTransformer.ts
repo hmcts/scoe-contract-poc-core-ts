@@ -3,7 +3,7 @@ import { validateSync } from "class-validator";
 
 export function toJsonFromContract<T extends object>
         (input: object, cls: ClassConstructor<T>): string {
-  // convert plain JS object -> class instance
+  // convert plain JS object -> Contract
   const instance = plainToInstance(cls, input);
 
   const errors = validateSync(instance, { whitelist: true, forbidNonWhitelisted: true });
@@ -16,9 +16,9 @@ export function toJsonFromContract<T extends object>
 }
 
 export function contractFromValidatedObject<T extends object>
-        (input: any, cls: ClassConstructor<T>): T {
-  // convert plain JS object -> class instance
-  const instance = plainToInstance(cls, input);
+        (inputObject: any, contractClass: ClassConstructor<T>): T {
+  // convert plain JS object -> Contract
+  const instance = plainToInstance(contractClass, inputObject);
 
   const errors = validateSync(instance, { whitelist: true, forbidNonWhitelisted: true });
   if (errors.length > 0) {
@@ -43,4 +43,10 @@ export function validateContractToJson<T extends object>(input: object): string 
         throw new Error("Actual class validation failed: " + JSON.stringify(errors, null, 2));
     }
     return JSON.stringify(input);
+}
+
+export function isObjectValid<T extends object>(input: object): boolean {
+  const errors = validateSync(input, {whitelist:true, forbidNonWhitelisted: true})
+    
+    return errors.length === 0
 }
